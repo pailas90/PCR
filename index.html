@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📜 Normativa Oficial — Proyecto Colombia RP</title>
+  <meta name="description" content="Normativa Oficial del servidor Proyecto Colombia RP (MTA) — Reglas completas, ejemplos y sanciones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f14;       /* Fondo principal */
+      --card: #101620;     /* Tarjetas */
+      --muted: #93a2b7;    /* Texto secundario */
+      --text: #eaf2ff;     /* Texto principal */
+      --brand: #12b886;    /* Verde esmeralda */
+      --brand-2: #4dabf7;  /* Azul acento */
+      --danger: #ff6b6b;   /* Rojo */
+      --warning: #ffd43b;  /* Amarillo */
+      --shadow: 0 10px 30px rgba(0,0,0,.4);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;}
+    a{color:var(--brand-2);text-decoration:none}
+    .container{width:min(1100px,90vw);margin:auto}
+    header.site{
+      position:sticky;top:0;z-index:50;backdrop-filter:saturate(150%) blur(8px);
+      background:linear-gradient(180deg, rgba(11,15,20,.9) 0%, rgba(11,15,20,.6) 100%);
+      border-bottom:1px solid #1b2433;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .nav .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;box-shadow:var(--shadow);font-weight:800}
+    .brand h1{font-size:1.05rem;line-height:1.1;margin:0}
+    .brand span{display:block;color:var(--muted);font-weight:500;font-size:.85rem}
+    .nav .links{display:flex;gap:14px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border:1px solid #1b2433;border-radius:999px;color:var(--text);opacity:.9}
+    .btn{padding:10px 16px;border-radius:12px;border:1px solid #1b2433;background:#111827;color:var(--text);cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:0;color:#081018;font-weight:800}
+
+    .hero{padding:54px 0 26px}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:#0f1724;border:1px solid #1b2433;color:#b2c5e6;font-size:.85rem}
+    .title{font-size:clamp(1.8rem,2.8vw,2.6rem);line-height:1.12;margin:12px 0 8px}
+    .subtitle{color:var(--muted);margin:0 0 18px}
+    .hero-card{background:linear-gradient(180deg,#0e1520,#0b111a);border:1px solid #142032;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .hero ul{margin:0;padding-left:22px}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid #172334;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    @media (min-width: 768px){.card.span-6{grid-column:span 6}.card.span-4{grid-column:span 4}}
+
+    h2{margin:0 0 10px;font-size:1.35rem}
+    h3{margin:1rem 0 .25rem;font-size:1.1rem}
+    p{color:#cfe1ffb0;line-height:1.6}
+    li{line-height:1.7;color:#cfe1ffcf}
+
+    .table-wrap{overflow:auto;border-radius:12px;border:1px solid #1a2636}
+    table{width:100%;border-collapse:collapse;min-width:620px}
+    th,td{padding:12px 14px;border-bottom:1px solid #1a2636}
+    th{background:#0f1724;text-align:left}
+    tr:hover td{background:#0e1520}
+
+    .foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:24px 0 60px}
+    .muted{color:var(--muted)}
+
+    .toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+    .toc a{border:1px solid #162132;background:#0e1520;color:#cfe1ff;padding:8px 10px;border-radius:10px;font-size:.9rem}
+
+    /* Print styles */
+    @media print{
+      header.site, .btn, .chip, .toc{display:none!important}
+      body{background:#fff;color:#111}
+      .card, .hero-card{border-color:#ddd;box-shadow:none}
+      .title{color:#000}
+      a{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">RP</div>
+        <h1>Proyecto Colombia RP <span>Normativa Oficial</span></h1>
+      </div>
+      <nav class="links">
+        <a class="chip" href="#principios">Principios</a>
+        <a class="chip" href="#interacciones">Interacciones</a>
+        <a class="chip" href="#vehiculos">Vehículos</a>
+        <a class="chip" href="#armas">Armas</a>
+        <a class="chip" href="#entorno">Entorno</a>
+        <a class="chip" href="#ropa">Ropa & Trabajo</a>
+        <a class="chip" href="#info">Información</a>
+        <a class="chip" href="#respeto">Fair Play</a>
+        <a class="chip" href="#facciones">Facciones</a>
+        <a class="chip" href="#sanciones">Sanciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div>
+          <span class="badge">🌎 Servidor MTA: Roleplay · 🇨🇴 Colombia · 🎮 Experiencia Realista</span>
+          <h2 class="title">📜 Normativa Oficial — Proyecto Colombia RP</h2>
+          <p class="subtitle">Bienvenido a <strong>Proyecto Colombia RP</strong>. Este servidor está diseñado para ofrecer una experiencia <strong>100% realista de rol</strong>. Todos los jugadores deben respetar y cumplir estas normas para garantizar una convivencia sana, organizada y divertida. El desconocimiento de las normas <strong>no exime de su cumplimiento</strong>.</p>
+          <div class="toc">
+            <a href="#principios">1. Principios</a>
+            <a href="#interacciones">2. Interacciones</a>
+            <a href="#vehiculos">3. Vehículos</a>
+            <a href="#armas">4. Armas</a>
+            <a href="#entorno">5. Entorno</a>
+            <a href="#ropa">6. Ropa y Trabajo</a>
+            <a href="#info">7. Información y Canales</a>
+            <a href="#respeto">8. Respeto y Fair Play</a>
+            <a href="#facciones">9. Facciones & HQ</a>
+            <a href="#sanciones">10. Sistema de Sanciones</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>📌 Recomendaciones rápidas</h3>
+          <ul>
+            <li>Actúa como si estuvieras en la vida real.</li>
+            <li>La violencia requiere <em>rol previo</em> y justificación válida.</li>
+            <li>Si tu personaje muere, asume las consecuencias IC.</li>
+            <li>No uses información externa para influenciar acciones IC.</li>
+            <li>Respeta al staff y usa tickets para reportes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="principios" class="card">
+      <h2>1. Principios Generales del Rol 🎭</h2>
+      <ol>
+        <li>Todo jugador debe <strong>interpretar a su personaje</strong> como si estuviera en la vida real.</li>
+        <li>Cualquier acción que no sea posible o lógica en la realidad está prohibida.</li>
+        <li>Las decisiones tomadas por tu personaje tienen <strong>consecuencias IC</strong> y debes asumirlas.</li>
+        <li>Está prohibido utilizar información obtenida fuera del juego para influir en tu rol.</li>
+        <li>El respeto hacia otros jugadores y al staff es obligatorio en todo momento.</li>
+      </ol>
+    </section>
+
+    <section id="interacciones" class="card">
+      <h2>2. Normas Sobre Interacciones con Otros Jugadores 🤝</h2>
+      <ul>
+        <li><strong>No puedes dañar, disparar o matar</strong> a otro jugador sin una justificación válida dentro del rol.</li>
+        <li>Antes de realizar cualquier acción violenta, debe existir un <strong>motivo IC sólido</strong> y un <strong>rol previo</strong> que lo respalde.</li>
+        <li>Si tu personaje muere en una situación de rol, <strong>no podrás buscar venganza</strong> usando recuerdos previos a tu muerte.</li>
+        <li>Está prohibido eliminar a compañeros de tu misma facción sin motivo y sin rol aprobado por la administración.</li>
+        <li>No remates a un jugador herido o inconsciente <strong>sin permitirle desarrollar su rol</strong> correspondiente.</li>
+        <li>En conflictos entre facciones o grupos, <strong>todas las acciones deben estar previamente justificadas</strong>.</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia, jail IC, suspensión temporal o ban permanente según la gravedad.</p>
+    </section>
+
+    <section id="vehiculos" class="card">
+      <h2>3. Normas Sobre Vehículos 🚗🚁</h2>
+      <ul>
+        <li>Prohibido <strong>utilizar vehículos con la intención de matar</strong> a otros jugadores.</li>
+        <li>No realices acciones <strong>irrealistas</strong> con vehículos (conducir tras choque grave, levantar un coche con una mano, etc.).</li>
+        <li><strong>Prohibido disparar desde vehículos en movimiento</strong> sin descender para iniciar el rol correspondiente.</li>
+        <li>En accidentes, es obligatorio <strong>rolear los daños</strong> recibidos (personaje y vehículo).</li>
+        <li>No utilices <strong>hélices de helicóptero</strong> para dañar o matar personas.</li>
+        <li>Los vehículos de trabajo se usan <strong>solo para funciones asignadas</strong>.</li>
+        <li>Evita estacionar de forma incorrecta o bloquear vías principales sin motivo IC válido.</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Multa IC, incautación del vehículo, jail IC o ban temporal.</p>
+    </section>
+
+    <section id="armas" class="card">
+      <h2>4. Normas de Combate y Uso de Armas 🔫</h2>
+      <ul>
+        <li>Siempre que <strong>saques o uses un arma</strong>, debes rolear la acción con los comandos adecuados.</li>
+        <li>No se permite portar <strong>armas de gran calibre</strong> sin la licencia correspondiente.</li>
+        <li>Si eres herido, <strong>rolear consecuencias físicas</strong>: sangrado, dolor, movilidad reducida, etc.</li>
+        <li>Está prohibido <strong>ignorar disparos o heridas</strong> recibidas.</li>
+        <li>Armas policiales/militares o de facciones especiales <strong>no son para uso personal</strong>.</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia, jail IC, suspensión de facción o ban temporal.</p>
+    </section>
+
+    <section id="entorno" class="card">
+      <h2>5. Normas Sobre el Entorno y Escenas IC 🌍</h2>
+      <ul>
+        <li>Actúa considerando <strong>todo lo que te rodea</strong>.</li>
+        <li>Antes de actos ilegales (robo, secuestro, asesinato), <strong>evalúa si el lugar es adecuado</strong>.</li>
+        <li>Evita actividades criminales frente a <strong>instalaciones vigiladas</strong> (comisarías, hospitales, estaciones, etc.).</li>
+        <li>En caso de accidente/disparo/choque, <strong>rolear la reacción del entorno</strong> (civiles, cámaras, policía).</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia, jail IC o sanción OOC.</p>
+    </section>
+
+    <section id="ropa" class="card">
+      <h2>6. Normas Sobre Ropa y Roles de Trabajo 👔</h2>
+      <ul>
+        <li>Cada facción/empresa/grupo tiene <strong>vestimenta específica</strong> para sus funciones.</li>
+        <li>Durante el servicio, es obligatorio <strong>usar la ropa de trabajo</strong> correspondiente.</li>
+        <li>Queda prohibido usar <strong>uniformes, identificaciones o insignias</strong> que no te correspondan IC.</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia o expulsión de facción/trabajo.</p>
+    </section>
+
+    <section id="info" class="card">
+      <h2>7. Normas Sobre Uso de Información y Canales 📢</h2>
+      <ul>
+        <li>Prohibido usar <strong>información obtenida fuera del juego</strong> para beneficiarte dentro del rol.</li>
+        <li>No te enteres de ubicaciones/planes/estrategias mediante <strong>Discord, streams o conversaciones externas</strong>.</li>
+        <li>Usa cada canal <strong>solo para su propósito</strong> (dudas, anuncios, etc.).</li>
+        <li>Prohibido desinformar en canales oficiales para confundir jugadores.</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia, suspensión temporal o ban definitivo.</p>
+    </section>
+
+    <section id="respeto" class="card">
+      <h2>8. Respeto, Comportamiento y Fair Play 💬</h2>
+      <ul>
+        <li>Prohibidos insultos, amenazas, provocaciones o acoso a otros jugadores.</li>
+        <li>Las discusiones fuera del rol deben resolverse de forma pacífica, sin arruinar escenas IC.</li>
+        <li>El <strong>staff</strong> debe ser respetado en todo momento (IC y OOC).</li>
+        <li>Si percibes abuso del staff, <strong>reporte por ticket</strong>, no en canales públicos.</li>
+        <li>Prohibido desconectarse para evitar <strong>consecuencias IC</strong> (muertes, arrestos, robos).</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia, kick, suspensión temporal o ban permanente.</p>
+    </section>
+
+    <section id="facciones" class="card">
+      <h2>9. Normas Sobre Facciones y HQ 🏢</h2>
+      <ul>
+        <li>Las bases oficiales de facciones (<strong>HQ</strong>) son zonas de rol y deben respetarse.</li>
+        <li>Prohibido invadir una base sin la <strong>presencia de suficientes miembros activos</strong>.</li>
+        <li>Líderes de facción deben velar por la <strong>conducta IC y OOC</strong> de sus miembros.</li>
+        <li>El abuso de privilegios como líder o facción tendrá consecuencias severas.</li>
+      </ul>
+      <p class="muted"><strong>Sanciones orientativas:</strong> Advertencia, expulsión de facción o ban permanente.</p>
+    </section>
+
+    <section id="sanciones" class="card">
+      <h2>10. Sistema de Sanciones ⚠️</h2>
+      <div class="table-wrap">
+        <table role="table" aria-label="Tabla de sanciones">
+          <thead>
+            <tr>
+              <th>Tipo de Falta</th>
+              <th>Sanción Inicial</th>
+              <th>Reincidencia</th>
+              <th>Gravedad Alta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Faltas leves</td>
+              <td>Advertencia verbal</td>
+              <td>Jail IC</td>
+              <td>Kick</td>
+            </tr>
+            <tr>
+              <td>Faltas moderadas</td>
+              <td>Jail IC</td>
+              <td>Ban temporal</td>
+              <td>Ban permanente</td>
+            </tr>
+            <tr>
+              <td>Faltas graves</td>
+              <td>Ban temporal</td>
+              <td>Ban permanente</td>
+              <td>Reporte global</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="foot">
+      <p class="muted">© Proyecto Colombia RP — Normativa actualizable sin previo aviso.</p>
+      <div>
+        <button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        <button class="btn-primary" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ Volver arriba</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Smooth anchor scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){
+          e.preventDefault();
+          const y = el.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({top:y,behavior:'smooth'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
